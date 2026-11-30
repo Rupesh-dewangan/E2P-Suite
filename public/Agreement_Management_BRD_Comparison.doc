@@ -1,0 +1,198 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8" />
+<title>Agency Agreement Management — BRD Comparison Report</title>
+<style>
+  @page { size: A4; margin: 1.8cm; }
+  body { font-family: Calibri, Arial, sans-serif; color: #1e293b; font-size: 10pt; line-height: 1.45; }
+  h1 { margin: 0; font-size: 18pt; color: #ffffff; }
+  h2 { font-size: 13pt; color: #0a1937; border-bottom: 2px solid #2563eb; padding-bottom: 4px; margin-top: 20px; margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.2pt; }
+</style>
+</head>
+<body>
+  <div style="background:#0a1834;color:#ffffff;padding:18px 20px;margin-bottom:16px;">
+    <h1>Agency Agreement Management — BRD Comparison Report</h1>
+    <div style="color:#bad2f5;font-size:11pt;margin-top:4px;">Gap Analysis, Alignment Assessment &amp; Recommended Target Architecture</div>
+    <div style="color:#94adcd;font-size:8.8pt;margin-top:10px;">Reference BRD: Vendor Lifecycle Management Platform BRD (21 Sections — Agreement Management Scope) &nbsp;|&nbsp; Evaluated Project: MyBank Collateral Ops Portal (CVMS v4.0) &nbsp;|&nbsp; Date: 29 November 2026</div>
+  </div>
+
+  <div style="background:#f4f8ff;border:1px solid #bfdbfe;padding:12px 14px;margin-bottom:16px;">
+    <div style="font-weight:bold;color:#1d4ed8;font-size:11pt;margin-bottom:4px;">1. Executive Summary &amp; Architectural Verdict (~75–80% Aligned)</div>
+    <p style="margin:0;color:#1e293b;">Our current <strong>Agency Agreements</strong> module is strongly aligned with the BRD's core lifecycle while delivering a cleaner, faster 5-stage UX than the BRD's 18-step sequence. <strong>Recommended Approach:</strong> Retain our 5-stage consolidated architecture (with inline role-gated sub-phases 1A/1B and 5A/5B) as the core platform foundation, and selectively adopt the BRD's 5 high-value enterprise banking risk and last-mile controls.</p>
+  </div>
+
+  <h2>2. Side-by-Side Comparison (Agreement Management Scope)</h2>
+  <table>
+    <thead>
+      <tr style="background:#0f2041;color:#ffffff;">
+        <th style="border:1px solid #0f2041;padding:8px;text-align:left;">Capability Area</th>
+        <th style="border:1px solid #0f2041;padding:8px;text-align:left;">BRD Requirement</th>
+        <th style="border:1px solid #0f2041;padding:8px;text-align:left;">Current Project Implementation</th>
+        <th style="border:1px solid #0f2041;padding:8px;text-align:center;">Alignment</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Workflow Structure</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">18 linear micro-steps: Initiation, KYC, Credit/CIBIL, NCM, Docs, RCU, Committee, Drafting, Legal Review, PDF, Email, Vendor Exec, Upload, Legal Verify, OMNI, VCS, Active, Closed.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">5 consolidated stages with inline role-gated sub-phases: 1A/1B (Initiation &amp; CIBIL -&gt; Authorized NCM Reco), 2 (Verification, RCU, Charges &amp; Checklist), 3 (Committee Approval), 4 (Legal Drafting &amp; Lock), 5A/5B (Execution &amp; Final Legal Sign-Off).</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">Aligned (Streamlined)</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Roles &amp; RBAC</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">6 distinct roles (Initiator, Credit Reviewer, NCM, RCU, Committee Member, Legal User, System Admin) managed via configurable UAM RBAC matrix.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Configurable UAM RBAC matrix covering Initiator/Ops, Authorized NCM &amp; Committee role (agreementNcmApproval), and Legal Officer (agreementLegalConcurrence). Gap: No separate RCU role or NCM vs. Committee split.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Partial</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">API Verification Framework</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Insight (duplicate/intelligence check), NSDL PAN, CIBIL, Bank Account, ITR, GST, UDYAM, OMNI DMS, and VCS (auto vendor user creation). Hard stop on API failure.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Configurable API checks for PAN, GST, UDYAM, ITR, Bank Penny Drop, CIBIL + RBI/IBA caution lists with mandatory verification gates. Gap: No Insight duplicate check, OMNI DMS integration, or VCS automated Vendor UAM provisioning.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">Mostly Aligned</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Credit &amp; CIBIL Rules</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">API CIBIL pull evaluated against Admin-configurable Go / No-Go rules. Requests marked No-Go automatically close and cannot proceed.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">CIBIL pull capturing CMR Rank, Principal Score, RBI/IBA caution status, and Favorable/Conditional/Adverse outcome. Gap: No configurable Go/No-Go threshold rule engine or automatic closure on No-Go.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Partial</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">NCM Review &amp; Maker-Checker</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Dedicated NCM review post-credit check with Approve / Reject / Send Back, mandatory remarks, and full correspondence history.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Embedded as Stage 1B (Authorized NCM Role Only) right inside Stage 1 without adding an extra step. Initiator submits 1A -&gt; locks for Initiator -&gt; routes to NCM Pending My Action queue with Recommend / Send Back / Reject &amp; audit trail.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">Fully Aligned</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Document Collection &amp; Checklist</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Configurable checklist by Product + Vendor Constitution + Request Type (New vs. Renewal); progressive upload; PDF-only format; max 10 MB per file.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Configurable checklist mapped by Agency Type (mandatory/optional), progressive upload with upload date column and &quot;Add more document&quot; action. Gap: Not split by New vs. Renewal or Constitution, and no strict PDF/10 MB validation.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">Mostly Aligned</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">RCU Verification</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Separate RCU role; document-level Screen vs. Sample marking; mandatory report for sampled docs (Positive / Negative / CPV / Refer); Negative/CPV/Refer auto-routes back to NCM for concurrence.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Separate RCU section inside Stage 2 with Positive / Refer / Negative / Waived status and mandatory report upload. Gap: No document-level Screen vs. Sample tagging, no CPV outcome, and no automatic NCM concurrence exception loop.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Partial</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Committee Approval</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Final business approval before agreement generation with Approve / Reject / Clarification Required back to Initiator with mandatory remarks.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Dedicated role-gated Stage 3 (Committee Approval) post-Verification &amp; pre-Legal Drafting with Approve / Reject / Return to Verification, resolution ref no, meeting date, chairperson, quorum, fee cap, and sanction conditions.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">Fully Aligned</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Agreement Drafting, Templates &amp; Legal</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Configurable templates (New/Renewal/Amendment), version control, Legal review &amp; modified draft upload, final PDF generation, Email to Vendor, vendor executed upload, and Legal verification.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">System Masters Agreement Templates (New/Renewal/Amendment) with auto-variable merge, inline Legal Vetting editor with automatic zero-deviation detection + draft freeze/lock, Stage 5A Execution Capture + Stage 5B Final Legal Sign-Off. Gap: No downloadable agreement PDF export or Email-to-Vendor / vendor portal upload.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;">Mostly Aligned</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Renewal &amp; Amendment Workflow</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Streamlined flow that skips Credit Review, NCM, RCU, and Committee completely (Initiation -&gt; Docs -&gt; Drafting -&gt; Legal -&gt; Execution -&gt; Close).</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Starts at Stage 2 (Verification &amp; Commercials) -&gt; Stage 3 (Committee Approval) -&gt; Legal -&gt; Execution with mandatory business justification, versioned Charge Matrix (v1.0 -&gt; v2.0), duplicate-request guard, superseded-request lock, and optional Zero-Deviation Fast-Track.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;">Different by Design</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Deviation Management</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Dedicated deviation raising against any requirement across stages with configurable multi-level approving authority, Send Back, and Reject.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Captures automatic Legal clause-deviation detection &amp; deviation notes at Stage 4. Gap: No standalone multi-level Deviation Management workflow.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;">Missing</span>
+        </td>
+      </tr>
+      <tr style="background:#f8fafc;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Templates, Draft Expiry &amp; Search</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Email, Agreement, Checklist &amp; Committee Note templates with versioning; 30-day draft auto-expiry; Search + Filters (Stage, Constitution, Product, Request Type, Status, Date Range).</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Agreement &amp; Checklist templates; Save/Resume drafts; default Pending My Action actionable queue; Search + Stage + Status filters. Gap: No Email/Committee Note templates, no 30-day draft expiry, and no Constitution/Date Range filters.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Partial</span>
+        </td>
+      </tr>
+      <tr style="background:#ffffff;">
+        <td style="border:1px solid #cbd5e1;padding:8px;font-weight:bold;color:#0f172a;width:16%;vertical-align:top;">Audit Trail, SLA &amp; MIS Reporting</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:33%;vertical-align:top;">Field-level diff logs, document upload/download logs, configurable per-stage SLA &amp; multi-level escalations, and 15 Operational, TAT/SLA &amp; Compliance MIS reports.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;color:#334155;width:36%;vertical-align:top;">Stage/action/actor/timestamp Audit Trail modal and charge/agreement version history. Gap: No field-level diff log, no per-stage SLA escalation engine, and no dedicated Agreement MIS report suite.</td>
+        <td style="border:1px solid #cbd5e1;padding:8px;width:15%;vertical-align:top;text-align:center;">
+          <span style="display:inline-block;padding:3px 7px;border-radius:4px;font-size:9pt;font-weight:bold;background:#fffbeb;color:#b45309;border:1px solid #fde68a;">Partial</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Which Approach Is Better? — Where Our Current Project Wins</h2>
+  
+      <div style="border-left:4px solid #2563eb;background:#f8fbff;border-top:1px solid #dbeafe;border-right:1px solid #dbeafe;border-bottom:1px solid #dbeafe;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-weight:bold;color:#0f234b;font-size:10.5pt;margin-bottom:4px;">1. Consolidated 5-Stage Architecture with Inline Sub-Phases (vs. 18 Micro-Steps)</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">An 18-step linear tracker introduces handoff friction, fragmented UI screens, and inflated turnaround times. Our 5-stage chevron stepper with role-gated inline sub-phases (1A/1B Initiation &amp; NCM Recommendation, 5A/5B Execution &amp; Final Legal Sign-Off) enforces identical maker-checker governance in a clean, operator-friendly flow.</div>
+      </div>
+      <div style="border-left:4px solid #2563eb;background:#f8fbff;border-top:1px solid #dbeafe;border-right:1px solid #dbeafe;border-bottom:1px solid #dbeafe;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-weight:bold;color:#0f234b;font-size:10.5pt;margin-bottom:4px;">2. Stronger Commercial Governance on Renewals &amp; Amendments</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">BRD Section 13 bypasses Committee and NCM review entirely for Renewals and Amendments. In production banking, mid-term tariff increases (Amendments) and revised commercial renewals require formal approval. Our approach enforces mandatory business justification, versioned Charge Matrices (v1.0 -&gt; v2.0), duplicate open-request blocking, permanent locking of superseded requests, and a Zero-Deviation Fast-Track for standard renewals.</div>
+      </div>
+      <div style="border-left:4px solid #2563eb;background:#f8fbff;border-top:1px solid #dbeafe;border-right:1px solid #dbeafe;border-bottom:1px solid #dbeafe;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-weight:bold;color:#0f234b;font-size:10.5pt;margin-bottom:4px;">3. Automated Template Variable Merge &amp; Zero-Deviation Detection</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Instead of offline Word downloads and manual re-uploads (BRD Section 11.3), our Stage 4 Legal Drafting engine auto-merges request attributes (Agency Name, PAN, Constitution, Committee Ref, Branch Coverage, and Tariff Schedule) directly into predefined Agreement Templates and automatically flags whether Legal modified any standard clause.</div>
+      </div>
+      <div style="border-left:4px solid #2563eb;background:#f8fbff;border-top:1px solid #dbeafe;border-right:1px solid #dbeafe;border-bottom:1px solid #dbeafe;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-weight:bold;color:#0f234b;font-size:10.5pt;margin-bottom:4px;">4. Role-Aware Default Actionable Queue (&quot;Pending My Action&quot;)</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Each persona (Initiator, NCM/Committee Approver, Legal Counsel) lands directly on their role-filtered actionable worklist, cutting navigation clicks and ensuring zero missed handoffs across Stage 1A, 1B, 2, 3, 4, and 5B.</div>
+      </div>
+
+  <h2>4. Prioritized Roadmap — High-Value BRD Controls Worth Adopting</h2>
+  
+      <div style="border:1px solid #cbd5e1;background:#ffffff;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:8.5pt;font-weight:bold;color:#be123c;text-transform:uppercase;margin-bottom:3px;">P1 — Critical Risk Control</div>
+        <div style="font-weight:bold;color:#0f172a;font-size:10.5pt;margin-bottom:4px;">RCU Screen vs. Sample Tagging + Automatic NCM Concurrence Loop</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Add optional dedicated RCU RBAC permission, allow tagging uploaded documents as Screen vs. Sample, add CPV outcome alongside Positive/Negative/Refer, and auto-route Negative/Refer/CPV findings to NCM for concurrence prior to Committee Approval.</div>
+      </div>
+      <div style="border:1px solid #cbd5e1;background:#ffffff;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:8.5pt;font-weight:bold;color:#be123c;text-transform:uppercase;margin-bottom:3px;">P1 — Early Screening Gate</div>
+        <div style="font-weight:bold;color:#0f172a;font-size:10.5pt;margin-bottom:4px;">Configurable CIBIL Go / No-Go Threshold Engine &amp; Duplicate PAN Check (Insight Equivalent)</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Add Admin-configurable CIBIL Go/No-Go criteria (e.g., max CMR rank, minimum principal score, RBI/IBA caution hits) with automatic No-Go closure, plus real-time duplicate agency/PAN check during Stage 1 Initiation.</div>
+      </div>
+      <div style="border:1px solid #cbd5e1;background:#ffffff;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:8.5pt;font-weight:bold;color:#b45309;text-transform:uppercase;margin-bottom:3px;">P2 — Operational Accuracy</div>
+        <div style="font-weight:bold;color:#0f172a;font-size:10.5pt;margin-bottom:4px;">Request-Type &amp; Constitution-Wise Checklists + PDF / 10 MB Validation</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Extend Draft Document Checklist Master to filter by Request Type (New vs. Renewal vs. Amendment) and Entity Constitution, while enforcing strict PDF format and 10 MB upload size validation.</div>
+      </div>
+      <div style="border:1px solid #cbd5e1;background:#ffffff;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:8.5pt;font-weight:bold;color:#b45309;text-transform:uppercase;margin-bottom:3px;">P2 — Last-Mile Automation</div>
+        <div style="font-weight:bold;color:#0f172a;font-size:10.5pt;margin-bottom:4px;">Downloadable Agreement PDF Export + Auto-Provision Vendor UAM Account (VCS Equivalent)</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Generate a clean printable/downloadable PDF of the locked Legal draft (with annexures &amp; tariff schedule), add Email-to-Vendor dispatch log, and automatically create the active Vendor Parent Admin account in Vendor UAM upon Stage 5 activation.</div>
+      </div>
+      <div style="border:1px solid #cbd5e1;background:#ffffff;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:8.5pt;font-weight:bold;color:#4338ca;text-transform:uppercase;margin-bottom:3px;">P3 — Enterprise Governance</div>
+        <div style="font-weight:bold;color:#0f172a;font-size:10.5pt;margin-bottom:4px;">Multi-Level Deviation Workflow, Stage SLA Escalations &amp; Agreement MIS Reports</div>
+        <div style="color:#334155;font-size:9.5pt;line-height:1.45;">Introduce structured deviation tickets (fee cap / CIBIL / document waivers), configurable stage SLA timers with auto-escalation alerts, 30-day draft expiry, and downloadable Operational/TAT/Compliance MIS views.</div>
+      </div>
+
+  <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:12px 14px;margin-top:16px;">
+    <div style="font-weight:bold;color:#047857;font-size:10.5pt;margin-bottom:4px;">Final Architectural Recommendation</div>
+    <p style="margin:0;color:#064e3b;">Retain our 5-stage consolidated workflow (Stage 1A/1B maker-checker, Stage 3 Committee Approval, Stage 4 automated template drafting, Stage 5A/5B execution + Zero-Deviation Fast-Track) as the backbone, and layer in P1/P2 BRD controls (RCU Screen/Sample + NCM exception loop, CIBIL Go/No-Go rules, Request-Type checklists, and PDF + Vendor UAM auto-provisioning) to achieve full BRD compliance with superior banking UX.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "Application": {
+      "title": "Valuation Application",
+      "description": "Collateral valuation lifecycle cases",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "branchCode": { "type": "string" },
+        "branchName": { "type": "string" },
+        "serviceBranchCode": { "type": "string" },
+        "serviceBranchName": { "type": "string" },
+        "isCrossBranchService": { "type": "boolean" },
+        "serviceBranchRoutingReason": { "type": "string" },
+        "serviceBranchStatus": { "type": "string" },
+        "loan": { "type": "object" },
+        "customer": { "type": "object" },
+        "collateral": { "type": "object" },
+        "currentStage": { "type": "string" },
+        "assignedVendors": { "type": "array" },
+        "vendor": { "type": "object" },
+        "status": { "type": "string" },
+        "slaStatus": { "type": "string" },
+        "auditLogs": { "type": "array" },
+        "queries": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "FiApplication": {
+      "title": "Field Investigation Application",
+      "description": "Multi-borrower address verification lifecycle cases sharing Valuation Application IDs with consolidated physical verification units",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "applicationId": { "type": "string" },
+        "caseReferenceNumber": { "type": "string" },
+        "loanAppNo": { "type": "string" },
+        "loanProduct": { "type": "string" },
+        "loanAmount": { "type": "number" },
+        "branchCode": { "type": "string" },
+        "branchName": { "type": "string" },
+        "intakeSource": { "type": "string" },
+        "sourceLosSystem": { "type": "string" },
+        "losSyncedAt": { "type": "string" },
+        "currentStage": { "type": "string" },
+        "slaStatus": { "type": "string" },
+        "borrowers": { "type": "array" },
+        "verificationUnits": { "type": "array" },
+        "documents": { "type": "array" },
+        "queries": { "type": "array" },
+        "auditLogs": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "Invoice": {
+      "title": "Billing Invoice",
+      "description": "Single or monthly batch valuation fee invoices",
+      "type": "object",
+      "properties": {
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "serviceBranchCode": { "type": "string" },
+        "serviceBranchName": { "type": "string" },
+        "originBranchCode": { "type": "string" },
+        "originBranchName": { "type": "string" },
+        "billingBranchLevel": { "type": "string" },
+        "isCrossBranchBilling": { "type": "boolean" },
+        "parentVendorId": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["invoiceId", "invoiceNumber"]
+    },
+    "Vendor": {
+      "title": "Empanelled Parent Vendor",
+      "description": "Valuation firms with valuer rosters and rate cards",
+      "type": "object",
+      "properties": {
+        "parentVendorId": { "type": "string" },
+        "agencyName": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["parentVendorId", "agencyName"]
+    },
+    "Employee": {
+      "title": "Bank Employee",
+      "description": "Bank officers with roles and branch assignments",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "required": ["employeeId", "name"]
+    },
+    "Branch": {
+      "title": "Bank Branch Master",
+      "description": "Operating branches with codes and geo zones",
+      "type": "object",
+      "properties": {
+        "branchCode": { "type": "string" },
+        "branchName": { "type": "string" }
+      },
+      "required": ["branchCode", "branchName"]
+    },
+    "MasterData": {
+      "title": "System Master Rules",
+      "description": "SLA rules, reason codes, and LOS integrations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "data": { "type": "object" }
+      },
+      "required": ["id"]
+    },
+    "Agreement": {
+      "title": "Vendor Agreement & Tariff Contract",
+      "description": "Legally binding vendor empanelment agreements with agreed tariff schedules, SLA, and authorized users",
+      "type": "object",
+      "properties": {
+        "agreementId": { "type": "string" },
+        "agreementTitle": { "type": "string" },
+        "parentVendorId": { "type": "string" },
+        "agencyName": { "type": "string" },
+        "corporateCin": { "type": "string" },
+        "ibbiFirmRegistration": { "type": "string" },
+        "registrationAuthority": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "primaryEmail": { "type": "string" },
+        "primaryPhone": { "type": "string" },
+        "contractStartDate": { "type": "string" },
+        "contractExpiryDate": { "type": "string" },
+        "status": { "type": "string" },
+        "mappedBranchCodes": { "type": "array" },
+        "slaHours": { "type": "number" },
+        "baseFee": { "type": "number" },
+        "serviceChargeRates": { "type": "array" },
+        "assignedServiceTiers": { "type": "array" },
+        "assignedServiceTierRates": { "type": "array" },
+        "users": { "type": "array" },
+        "totalUsersCount": { "type": "number" },
+        "notes": { "type": "string" },
+        "documentRefNumber": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["agreementId", "agencyName", "status"]
+    },
+    "AgreementWorkflowRequest": {
+      "title": "Agency Agreement Execution Workflow Request",
+      "description": "End-to-end 8-stage agency empanelment & agreement execution lifecycle from Request Generation through KYC, CIBIL, NCM Approval, Legal Concurrence, Draft Final, Execution, and Agreement ID Creation",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "currentStage": { "type": "string" },
+        "workflowStatus": { "type": "string" },
+        "agencyType": { "type": "string" },
+        "agencyName": { "type": "string" },
+        "agencyPrincipalName": { "type": "string" },
+        "serviceBranchCodes": { "type": "array" },
+        "kycDetails": { "type": "object" },
+        "cibilDetails": { "type": "object" },
+        "ncmApproval": { "type": "object" },
+        "legalConcurrence": { "type": "object" },
+        "draftFinal": { "type": "object" },
+        "executionDetails": { "type": "object" },
+        "generatedAgreementId": { "type": "string" },
+        "stageHistory": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["requestId", "currentStage", "agencyName"]
+    }
+  },
+  "firestore": {
+    "/applications/{appId}": {
+      "schema": "Application",
+      "description": "All collateral valuation applications"
+    },
+    "/fiApplications/{fiAppId}": {
+      "schema": "FiApplication",
+      "description": "All field investigation applications covering multi-borrower address verifications"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "All valuation invoices & monthly batches"
+    },
+    "/vendors/{vendorId}": {
+      "schema": "Vendor",
+      "description": "Empanelled valuation agency vendors"
+    },
+    "/agreements/{agreementId}": {
+      "schema": "Agreement",
+      "description": "Vendor empanelment agreements and tariff rate structures"
+    },
+    "/agreementWorkflows/{requestId}": {
+      "schema": "AgreementWorkflowRequest",
+      "description": "Agency agreement execution workflow requests across all 8 approval and execution stages"
+    },
+    "/employees/{empId}": {
+      "schema": "Employee",
+      "description": "Bank staff profiles and access"
+    },
+    "/branches/{branchCode}": {
+      "schema": "Branch",
+      "description": "Bank branch master directory"
+    },
+    "/masters/{masterId}": {
+      "schema": "MasterData",
+      "description": "System config and master parameters"
+    }
+  }
+}

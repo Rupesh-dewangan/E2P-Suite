@@ -1,0 +1,170 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net for any undeclared collection or path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared path & payload validation primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidApplication(data, appId) {
+      return data is map
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.id == appId;
+    }
+
+    function isValidFiApplication(data, fiAppId) {
+      return data is map
+        && data.id is string
+        && data.id.size() > 0
+        && data.id.size() <= 128
+        && data.id == fiAppId;
+    }
+
+    function isValidInvoice(data, invoiceId) {
+      return data is map
+        && data.invoiceId is string
+        && data.invoiceId.size() > 0
+        && data.invoiceId.size() <= 128
+        && data.invoiceId == invoiceId;
+    }
+
+    function isValidVendor(data, vendorId) {
+      return data is map
+        && data.parentVendorId is string
+        && data.parentVendorId.size() > 0
+        && data.parentVendorId.size() <= 128
+        && data.parentVendorId == vendorId;
+    }
+
+    function isValidAgreement(data, agreementId) {
+      return data is map
+        && data.agreementId is string
+        && data.agreementId.size() > 0
+        && data.agreementId.size() <= 128
+        && data.agreementId == agreementId;
+    }
+
+    function isValidAgreementWorkflow(data, requestId) {
+      return data is map
+        && data.requestId is string
+        && data.requestId.size() > 0
+        && data.requestId.size() <= 128
+        && data.requestId == requestId;
+    }
+
+    function isValidEmployee(data, empId) {
+      return data is map
+        && data.employeeId is string
+        && data.employeeId.size() > 0
+        && data.employeeId.size() <= 128
+        && data.employeeId == empId;
+    }
+
+    function isValidBranch(data, branchCode) {
+      return data is map
+        && data.branchCode is string
+        && data.branchCode.size() > 0
+        && data.branchCode.size() <= 128
+        && data.branchCode == branchCode;
+    }
+
+    function isValidMaster(data) {
+      return data is map
+        && data.keys().size() > 0
+        && data.keys().size() <= 20
+        && (
+          ('initialized' in data && data.initialized is bool) ||
+          ('list' in data && data.list is list)
+        );
+    }
+
+    // Connection check endpoint for client startup health verification
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Valuation Applications collection
+    match /applications/{appId} {
+      allow list: if true;
+      allow get: if isValidId(appId);
+      allow create, update: if isValidId(appId) && isValidApplication(incoming(), appId);
+      allow delete: if isValidId(appId);
+    }
+
+    // Field Investigation (FI) Applications collection
+    match /fiApplications/{fiAppId} {
+      allow list: if true;
+      allow get: if isValidId(fiAppId);
+      allow create, update: if isValidId(fiAppId) && isValidFiApplication(incoming(), fiAppId);
+      allow delete: if isValidId(fiAppId);
+    }
+
+    // Invoices and billing collection
+    match /invoices/{invoiceId} {
+      allow list: if true;
+      allow get: if isValidId(invoiceId);
+      allow create, update: if isValidId(invoiceId) && isValidInvoice(incoming(), invoiceId);
+      allow delete: if isValidId(invoiceId);
+    }
+
+    // Empanelled Vendors and Valuer accounts
+    match /vendors/{vendorId} {
+      allow list: if true;
+      allow get: if isValidId(vendorId);
+      allow create, update: if isValidId(vendorId) && isValidVendor(incoming(), vendorId);
+      allow delete: if isValidId(vendorId);
+    }
+
+    // Vendor Agreements & Tariff Contracts
+    match /agreements/{agreementId} {
+      allow list: if true;
+      allow get: if isValidId(agreementId);
+      allow create, update: if isValidId(agreementId) && isValidAgreement(incoming(), agreementId);
+      allow delete: if isValidId(agreementId);
+    }
+
+    // Agency Agreement Execution Workflow Requests
+    match /agreementWorkflows/{requestId} {
+      allow list: if true;
+      allow get: if isValidId(requestId);
+      allow create, update: if isValidId(requestId) && isValidAgreementWorkflow(incoming(), requestId);
+      allow delete: if isValidId(requestId);
+    }
+
+    // Bank Employees & UAM User directory
+    match /employees/{empId} {
+      allow list: if true;
+      allow get: if isValidId(empId);
+      allow create, update: if isValidId(empId) && isValidEmployee(incoming(), empId);
+      allow delete: if isValidId(empId);
+    }
+
+    // Bank Branches master
+    match /branches/{branchCode} {
+      allow list: if true;
+      allow get: if isValidId(branchCode);
+      allow create, update: if isValidId(branchCode) && isValidBranch(incoming(), branchCode);
+      allow delete: if isValidId(branchCode);
+    }
+
+    // System Masters (SLA, Reason Codes, LOS Config, Seed Markers)
+    match /masters/{masterId} {
+      allow list: if true;
+      allow get: if isValidId(masterId);
+      allow create, update: if isValidId(masterId) && isValidMaster(incoming());
+      allow delete: if isValidId(masterId);
+    }
+  }
+}

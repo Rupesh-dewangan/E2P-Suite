@@ -1,0 +1,8 @@
+{
+  "name": "Remix Collateral Management Portal",
+  "description": "Centralized banking platform to manage collateral investigations, valuation tracking, vendor assignments, and detailed application status updates with audit trails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
